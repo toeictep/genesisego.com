@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="GenesisEgo - Redefining Pet Cancer Care Through Genomics & AI Oncology" />
+    <title>GenesisEgo | Precision Pet Healthcare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'genesis-dark': '#0f172a', // Slate 900
+              'genesis-blue': '#0ea5e9', // Sky 500
+              'genesis-teal': '#14b8a6', // Teal 500
+              'genesis-accent': '#38bdf8', // Light Blue
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+      body { font-family: 'Inter', sans-serif; }
+      .gradient-text {
+        background: linear-gradient(to right, #38bdf8, #14b8a6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero-bg {
+        background-color: #0f172a;
+        background-image: 
+          radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+          radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+          radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+      }
+      /* Simple utility to hide elements */
+      .hidden { display: none; }
+      
+      /* Animation for tabs */
+      .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-50 text-slate-800">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-genesis-dark/90 backdrop-blur-md border-b border-slate-700 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="scrollToSection('hero')">
+            <!-- Logo Simulation -->
+            <div class="flex items-center gap-2">
+              <div>
+                <img src='./images/logo-1.png' alt="GenesisEgo" style="width:auto;height:80px;">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex space-x-8">
+            <button onclick="scrollToSection('platform')" class="hover:text-genesis-accent transition-colors">Our Platform</button>
+            <button onclick="scrollToSection('difference')" class="hover:text-genesis-accent transition-colors">Why Us</button>
+            <button onclick="scrollToSection('partners')" class="hover:text-genesis-accent transition-colors">Partnerships</button>
+            <button onclick="scrollToSection('investors')" class="hover:text-genesis-accent transition-colors">Investors</button>
+            <button onclick="location.href='mailto:domain@genesisego.com?cc=andy.jang@genesisego.com'" class="bg-genesis-blue hover:bg-blue-600 px-4 py-2 rounded-md font-medium transition-colors">Contact Us</button>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <div class="md:hidden">
+            <button onclick="toggleMenu()" class="text-gray-300 hover:text-white focus:outline-none">
+              <i id="menu-icon" class="fas fa-bars text-2xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-slate-800 pb-4">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <button onclick="scrollToSection('platform')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700">Our Platform</button>
+          <button onclick="scrollToSection('difference')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700">Why Us</button>
+          <button onclick="scrollToSection('partners')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700">Partnerships</button>
+          <button onclick="scrollToSection('investors')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700">Investors</button>
+          <button onclick="scrollToSection('contact')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium bg-genesis-blue text-white mt-4">Contact Us</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+      
+      <!-- Hero Section -->
+      <div id="hero" class="hero-bg min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <div class="absolute top-20 left-0 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
+            Redefining Pet Cancer Care <br class="hidden md:block" />
+            Through <span class="gradient-text">Genomics & AI Oncology</span>
+          </h1>
+
+          <p class="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto mb-10 font-light leading-relaxed">
+            From early detection to precision therapy — <span class="text-white font-medium">One Integrated Platform</span>.
+            <br />
+            <span class="text-base md:text-lg text-slate-400 mt-2 block">
+              Every dog deserves a life where cancer is predictable, preventable, and manageable.
+            </span>
+          </p>
+
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <button 
+              onclick="scrollToSection('partners')"
+              class="px-8 py-4 bg-genesis-blue hover:bg-blue-600 text-white text-lg font-bold rounded-lg shadow-lg shadow-blue-500/30 transition-all transform hover:-translate-y-1"
+            >
+              Partner With Us
+            </button>
+            <a 
+              href="javascript:void(0)" onclick="scrollToSection('platform')"
+              class="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 text-lg font-medium rounded-lg transition-all"
+            >
+              Explore Platform
+            </a>
+          </div>
+
+          <!-- Quick Stats Grid -->
+          <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 text-center border-t border-slate-800 pt-8">
+            <div>
+              <div class="text-3xl font-bold text-white mb-1">2ml</div>
+              <div class="text-sm text-slate-400">Blood Required</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white mb-1">11</div>
+              <div class="text-sm text-slate-400">Major Cancers Detected</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white mb-1">95%</div>
+              <div class="text-sm text-slate-400">Specificity</div>
+            </div>
+            <div>
+              <div class="text-3xl font-bold text-white mb-1">AI</div>
+              <div class="text-sm text-slate-400">Powered Oncology</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why It Matters -->
+      <div id="why-it-matters" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+            
+            <div class="mb-10 lg:mb-0">
+              <h2 class="text-3xl font-bold text-genesis-dark mb-6">
+                Why It Matters
+              </h2>
+              <div class="h-1 w-20 bg-genesis-blue mb-6"></div>
+              
+              <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                Cancer is the <strong>leading cause of death in dogs</strong> — yet most cases are discovered only after symptoms appear.
+              </p>
+              
+              <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                Current diagnostics are often <span class="text-red-500 font-semibold">invasive</span>, <span class="text-red-500 font-semibold">expensive</span>, or <span class="text-red-500 font-semibold">unsuitable for small breeds</span>, leaving veterinarians and owners without timely, evidence-based options.
+              </p>
+              
+              <div class="bg-slate-50 p-6 border-l-4 border-genesis-teal rounded-r-lg">
+                <p class="text-slate-700 font-medium italic">
+                  "We address this gap with a unified approach that makes cancer care earlier, easier, and more accurate."
+                </p>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div class="bg-slate-100 rounded-2xl p-8 relative overflow-hidden shadow-xl">
+                 <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-red-100 rounded-full blur-3xl opacity-50"></div>
+                 <div class="space-y-6 relative z-10">
+                    <div class="flex items-start">
+                      <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-500">
+                          <i class="fas fa-search-plus text-xl"></i>
+                        </div>
+                      </div>
+                      <div class="ml-4">
+                        <h4 class="text-lg font-bold text-slate-800">Late Detection</h4>
+                        <p class="text-slate-500">Most treatments begin when survival rates are already low.</p>
+                      </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                      <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-500">
+                          <i class="fas fa-syringe text-xl"></i>
+                        </div>
+                      </div>
+                      <div class="ml-4">
+                        <h4 class="text-lg font-bold text-slate-800">Invasive Procedures</h4>
+                        <p class="text-slate-500">Biopsies are painful and stressful for pets.</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start">
+                      <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-red-500">
+                          <i class="fas fa-dollar-sign text-xl"></i>
+                        </div>
+                      </div>
+                      <div class="ml-4">
+                        <h4 class="text-lg font-bold text-slate-800">High Costs</h4>
+                        <p class="text-slate-500">Advanced imaging and surgery are prohibitively expensive.</p>
+                      </div>
+                    </div>
+                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform -->
+      <div id="platform" class="py-20 bg-genesis-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Platform</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">
+              A comprehensive ecosystem predicting, detecting, and managing canine cancer from birth to end-of-life.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-8 hover:border-genesis-blue transition-all duration-300 hover:shadow-lg hover:shadow-genesis-blue/20 group">
+              <div class="w-14 h-14 bg-red-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <i class="fas fa-tint text-2xl text-red-500"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">CancerZero Blood</h3>
+              <div class="text-genesis-blue text-sm font-semibold mb-4 tracking-wider uppercase">Early Detection</div>
+              <p class="text-slate-300 mb-6">Revolutionary liquid biopsy requiring just <strong>2ml</strong> of blood.</p>
+              <ul class="space-y-3 text-slate-400 text-sm">
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Detects 11 major canine cancers</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> 70% Sensitivity, 95% Specificity</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Ideal for toy & small breeds</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Clinic-ready reports</li>
+              </ul>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-8 hover:border-genesis-teal transition-all duration-300 hover:shadow-lg hover:shadow-genesis-teal/20 group">
+              <div class="w-14 h-14 bg-teal-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <i class="fas fa-dna text-2xl text-teal-400"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">CancerZero Tissue</h3>
+              <div class="text-genesis-teal text-sm font-semibold mb-4 tracking-wider uppercase">Precision Oncology</div>
+              <p class="text-slate-300 mb-6">Deep genomic analysis for informed treatment decisions.</p>
+              <ul class="space-y-3 text-slate-400 text-sm">
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Whole-gene tumor profiling</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Identifies actionable mutations</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Supports targeted therapy selection</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Data-driven treatment plans</li>
+              </ul>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-8 hover:border-purple-500 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20 group">
+              <div class="w-14 h-14 bg-purple-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <i class="fas fa-paw text-2xl text-purple-400"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">EgoPet Genomics</h3>
+              <div class="text-purple-400 text-sm font-semibold mb-4 tracking-wider uppercase">Lifelong Health</div>
+              <p class="text-slate-300 mb-6">Genetic insights connecting preventative care to oncology.</p>
+              <ul class="space-y-3 text-slate-400 text-sm">
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Breed ancestry analysis</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Genetic disease risk profiling</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Personalized diet & wellness</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Preventive care ecosystem</li>
+                <li class="flex items-start"><i class="fas fa-check text-green-400 mt-1 mr-2"></i> Gene-based nutritional</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Differentiation -->
+      <div id="difference" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4">What Makes Us Different</h2>
+            <p className="text-lg text-slate-600">A Unified Journey No Competitor Can Match</p>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-16 border border-slate-100">
+            <p class="text-slate-600 mb-8 text-center max-w-3xl mx-auto">
+              Most companies offer only <strong>one</strong> part of the cancer-care pipeline: breed DNA testing, liquid biopsy, or tumor sequencing. GenesisEgo is the <strong>only</strong> company that integrates the entire lifecycle.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 relative">
+              <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-slate-200 -z-0 transform -translate-y-1/2"></div>
+              
+              <div class="relative z-10 bg-white p-4 rounded-xl border-2 border-slate-200 w-full md:w-auto text-center shadow-sm">
+                <div class="font-bold text-slate-800">Genomics</div>
+              </div>
+              <div class="hidden md:block text-slate-400 z-10 bg-white px-2"><i class="fas fa-arrow-right"></i></div>
+              
+              <div class="relative z-10 bg-white p-4 rounded-xl border-2 border-genesis-blue w-full md:w-auto text-center shadow-md">
+                <div class="font-bold text-genesis-blue">Early Detection</div>
+              </div>
+              <div class="hidden md:block text-slate-400 z-10 bg-white px-2"><i class="fas fa-arrow-right"></i></div>
+              
+              <div class="relative z-10 bg-white p-4 rounded-xl border-2 border-genesis-teal w-full md:w-auto text-center shadow-md">
+                <div class="font-bold text-genesis-teal">Tumor Profiling</div>
+              </div>
+              <div class="hidden md:block text-slate-400 z-10 bg-white px-2"><i class="fas fa-arrow-right"></i></div>
+
+              <div class="relative z-10 bg-slate-900 p-4 rounded-xl border-2 border-slate-900 w-full md:w-auto text-center shadow-lg">
+                <div class="font-bold text-white">Personalized Care</div>
+              </div>
+            </div>
+            
+            <p class="mt-8 text-center text-slate-500 text-sm">
+              This creates a continuous, defensible data loop that follows the same dog throughout its life — an advantage unmatched in today's veterinary market.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 class="text-2xl font-bold text-slate-900 mb-6">Science-Backed. Patented. Clinically Validated.</h3>
+              <div class="space-y-6">
+                <div class="flex">
+                  <div class="flex-shrink-0">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-genesis-blue text-white">
+                      <i class="fas fa-brain"></i>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="text-lg font-medium text-slate-900">Deep Learning</h4>
+                    <p class="mt-1 text-slate-500">Proprietary deep-learning models for cancer-derived fragment analysis.</p>
+                  </div>
+                </div>
+
+                <div class="flex">
+                  <div class="flex-shrink-0">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-genesis-blue text-white">
+                      <i class="fas fa-file-contract"></i>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="text-lg font-medium text-slate-900">Global IP Portfolio</h4>
+                    <p class="mt-1 text-slate-500">2025 Patent (PCT, CN, KR, JP)<br>: Device and Method for Predicting Patellar Luxation in Companion Dogs Using Artificial Intelligence Model</p>
+                    <p class="mt-1 text-slate-500">2023 Patent (PCT)<br>: Device for Discriminating Cancer Using Deep Learning Algorithm</p>
+                    <p class="mt-1 text-slate-500">2022 Patent (EU, KR, JP Registered)<br>: Appartus and Method for Diagnosing a Cancer Using Liquid Biopsy DATA</p>
+                  </div>
+                </div>
+
+                <div class="flex">
+                  <div class="flex-shrink-0">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-genesis-blue text-white">
+                      <i class="fas fa-database"></i>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h4 class="text-lg font-medium text-slate-900">Growing Data Asset</h4>
+                    <p class="mt-1 text-slate-500">Growing dataset of canine genomic & cancer profiles.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-100">
+               <h4 class="font-bold text-slate-800 mb-4 border-b pb-2">Recent Publications</h4>
+               <ul class="space-y-4">
+                  <li class="text-sm text-slate-600">
+                   <span class="font-semibold block text-genesis-blue"><a href="https://pubmed.ncbi.nlm.nih.gov/39872607/">2025 - Frontiers in Veterinary Science</a></span>
+                   Early detection of canine hemangiosarcoma via cfDNA fragmentation and copy number alterations in liquid biopsies using machine learning
+                 </li>
+                 <li class="text-sm text-slate-600">
+                   <span class="font-semibold block text-genesis-blue"><a href="https://pubmed.ncbi.nlm.nih.gov/39170638/">2024 - Frontiers in Veterinary Science</a></span>
+                   Advancing the early detection of canine cognitive dysfunction syndrome with machine learning-enhanced blood-based biomarkers
+                 </li>
+                 <li class="text-sm text-slate-600">
+                   <span class="font-semibold block text-genesis-blue"><a href="https://pubmed.ncbi.nlm.nih.gov/38195611/">2024 - Journal of Translational Medicine</a></span>
+                   DEL-1: a promising treatment for AMD-associated ER stress in retinal pigment epithelial cells
+                 </li>
+                 <li class="text-sm text-slate-600">
+                   <span class="font-semibold block text-genesis-blue"><a href="https://pubmed.ncbi.nlm.nih.gov/36087347/">2022 - Journal of Cellular Physiology</a></span>
+                   Sclerostin aggravates insulin signaling in skeletal muscle and hepatic steatosis via upregulation of ER stress by mTOR‐mediated inhibition of autophagy under hyperlipidemic conditions
+                 </li>
+               </ul>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Opportunity -->
+      <div id="investors" class="py-20 bg-genesis-dark text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+              <h2 class="text-3xl font-bold">A Massive, Under-Served Global Market</h2>
+              <p class="text-slate-400 mt-2">Perfect Timing for Data-Driven Pet Oncology</p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6 mb-16">
+              <div class="bg-slate-800 p-6 rounded-lg text-center border-t-4 border-genesis-blue">
+                  <div class="text-3xl font-bold text-white mb-2">$247B</div>
+                  <div class="text-genesis-blue font-semibold mb-2">Global Pet Care (2023)</div>
+                  <p class="text-sm text-slate-400">Projected to reach $428B by 2032 driven by pet humanization.</p>
+              </div>
+               <div class="bg-slate-800 p-6 rounded-lg text-center border-t-4 border-genesis-teal">
+                  <div class="text-3xl font-bold text-white mb-2">15% CAGR</div>
+                  <div class="text-genesis-teal font-semibold mb-2">Pet Insurance Growth</div>
+                  <p class="text-sm text-slate-400">Insurers actively seeking data-backed solutions for risk management.</p>
+              </div>
+               <div class="bg-slate-800 p-6 rounded-lg text-center border-t-4 border-purple-500">
+                  <div class="text-3xl font-bold text-white mb-2">$9 Billion</div>
+                  <div class="text-purple-500 font-semibold mb-2">Vet Diagnostics (2024)</div>
+                  <p class="text-sm text-slate-400">Canine oncology alone generated $1.35B in 2024.</p>
+              </div>
+          </div>
+
+          <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-8 border border-slate-700 flex flex-col md:flex-row items-center justify-between">
+              <div class="mb-6 md:mb-0 md:mr-8">
+                  <h3 class="text-2xl font-bold text-white mb-2">Current Fundraising</h3>
+                  <p class="text-slate-300">
+                      Raising <span class="text-green-400 font-bold">$3,000,000 USD</span> to accelerate productization and US/Global market entry.
+                  </p>
+                  <div class="mt-4 flex gap-4 text-sm text-slate-400">
+                      <span><i class="fas fa-check-circle text-genesis-blue mr-1"></i> Regulatory Prep</span>
+                      <span><i class="fas fa-check-circle text-genesis-blue mr-1"></i> AI Enhancement</span>
+                      <span><i class="fas fa-check-circle text-genesis-blue mr-1"></i> Global Scale</span>
+                  </div>
+              </div>
+              <div class="flex-shrink-0">
+                  <button class="bg-white text-genesis-dark px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors">
+                      <a href="./IR/IR_GenesisEgo_CES_2026.pdf" class="hero-link">Download IR Deck</a>
+                  </button>
+              </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stakeholder Tabs -->
+      <div id="partners" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-slate-900">Tailored Solutions</h2>
+            <p class="text-slate-500 mt-2">Select your area of interest</p>
+          </div>
+
+          <div class="flex flex-wrap justify-center border-b border-slate-200 mb-8">
+            <button onclick="switchTab('investors')" id="btn-investors" class="tab-btn px-6 py-4 text-sm font-medium focus:outline-none transition-colors border-b-2 border-genesis-blue text-genesis-blue">
+              FOR INVESTORS
+            </button>
+            <button onclick="switchTab('buyers')" id="btn-buyers" class="tab-btn px-6 py-4 text-sm font-medium focus:outline-none transition-colors border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300">
+              FOR CLINICS & DISTRIBUTORS
+            </button>
+            <button onclick="switchTab('partners')" id="btn-partners" class="tab-btn px-6 py-4 text-sm font-medium focus:outline-none transition-colors border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300">
+              FOR STRATEGIC PARTNERS
+            </button>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-8 md:p-12 min-h-[400px]">
+            
+            <!-- Investors Content -->
+            <div id="content-investors" class="tab-content fade-in">
+              <h3 class="text-2xl font-bold text-slate-900 mb-6">Multi-Layer Revenue Model</h3>
+              <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                  <div class="text-genesis-blue mb-4"><i class="fas fa-vial text-2xl"></i></div>
+                  <h4 class="font-bold text-lg mb-2">Diagnostics</h4>
+                  <p class="text-slate-600 text-sm">CancerZero Blood & Tissue, EgoPet genomics sold via hospitals and online channels.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                  <div class="text-genesis-blue mb-4"><i class="fas fa-sync text-2xl"></i></div>
+                  <h4 class="font-bold text-lg mb-2">Subscription</h4>
+                  <p class="text-slate-600 text-sm">Personalized diet & wellness programs generating continuous recurring revenue.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                  <div class="text-genesis-blue mb-4"><i class="fas fa-network-wired text-2xl"></i></div>
+                  <h4 class="font-bold text-lg mb-2">Data Partnerships</h4>
+                  <p class="text-slate-600 text-sm">APIs and white-label services for insurers and pet-health companies.</p>
+                </div>
+              </div>
+              <div class="border-t border-slate-200 pt-6">
+                <h4 class="font-bold text-lg mb-4">Roadmap to Global Scale</h4>
+                <ul class="space-y-3">
+                  <li class="flex items-start"><span class="font-bold text-genesis-dark mr-2">2025:</span> <span class="text-slate-600">Commercial launch across Korea & Asia</span></li>
+                  <li class="flex items-start"><span class="font-bold text-genesis-dark mr-2">2026-2027:</span> <span class="text-slate-600">U.S. market entry and expansion of subscription ecosystem</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Buyers Content -->
+            <div id="content-buyers" class="tab-content hidden fade-in">
+              <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                  <h3 class="text-2xl font-bold text-slate-900 mb-6">Product Line-up</h3>
+                  <ul class="space-y-4">
+                    <li class="flex items-start bg-white p-4 rounded-lg border border-slate-100">
+                      <i class="fas fa-box-open text-genesis-teal mt-1 mr-3"></i>
+                      <div><span class="font-semibold block text-slate-800">Test Kits</span><span class="text-sm text-slate-500">For early detection and genetic health</span></div>
+                    </li>
+                    <li class="flex items-start bg-white p-4 rounded-lg border border-slate-100">
+                      <i class="fas fa-microscope text-genesis-teal mt-1 mr-3"></i>
+                      <div><span class="font-semibold block text-slate-800">Tumor Analysis</span><span class="text-sm text-slate-500">Comprehensive profiling for oncology centers</span></div>
+                    </li>
+                    <li class="flex items-start bg-white p-4 rounded-lg border border-slate-100">
+                      <i class="fas fa-file-medical-alt text-genesis-teal mt-1 mr-3"></i>
+                      <div><span class="font-semibold block text-slate-800">Digital Reports</span><span class="text-sm text-slate-500">Designed specifically for veterinary workflows</span></div>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-bold text-slate-900 mb-6">Operational Advantages</h3>
+                  <div class="space-y-6">
+                    <div class="flex"><div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">1</div><div class="ml-4"><h4 class="font-bold text-slate-800">Only 2ml Blood</h4><p class="text-slate-600 text-sm">Minimal sample required, reducing stress for pets.</p></div></div>
+                    <div class="flex"><div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">2</div><div class="ml-4"><h4 class="font-bold text-slate-800">Rapid Turnaround</h4><p class="text-slate-600 text-sm">Quick results enable faster treatment decisions.</p></div></div>
+                    <div class="flex"><div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">3</div><div class="ml-4"><h4 class="font-bold text-slate-800">Scalable Lab Model</h4><p class="text-slate-600 text-sm">Designed for easy adoption by regional partners.</p></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Partners Content -->
+            <div id="content-partners" class="tab-content hidden fade-in">
+              <div class="text-center max-w-3xl mx-auto">
+                <h3 class="text-2xl font-bold text-slate-900 mb-8">Collaboration Opportunities</h3>
+                <div class="space-y-6 text-left">
+                  <div class="bg-white p-6 rounded-xl border-l-4 border-purple-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="text-xl font-bold text-slate-800 mb-2">Insurance Products</h4>
+                    <p class="text-slate-600">Co-development of cancer-focused insurance products utilizing our risk assessment data to lower claims and improve pet health.</p>
+                  </div>
+                  <div class="bg-white p-6 rounded-xl border-l-4 border-purple-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="text-xl font-bold text-slate-800 mb-2">API Integration</h4>
+                    <p class="text-slate-600">Genomics & oncology data sharing through our robust API to enhance existing pet health platforms.</p>
+                  </div>
+                  <div class="bg-white p-6 rounded-xl border-l-4 border-purple-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h4 class="text-xl font-bold text-slate-800 mb-2">White-Label Solutions</h4>
+                    <p class="text-slate-600">Full stack test solutions branded for hospitals and major pet-health brands.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="contact" class="bg-genesis-dark text-slate-400 py-12 border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div class="col-span-1 lg:col-span-2">
+            <div class="flex items-center gap-2 mb-4 text-white">
+               <div>
+                <img src='./images/logo-1.png' alt="GenesisEgo" style="width:auto;height:80px;">
+               </div>
+            </div>
+            <p class="text-sm mb-6 max-w-sm leading-relaxed">Redefining pet cancer care through genomics & AI. Partner with us to build the world's most advanced canine health ecosystem.</p>
+          </div>
+          <div>
+
+        </div>
+          <div>
+
+        </div>
+        </div>
+        <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+          <p>&copy; 2026 GenesisEgo Inc. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts for interactivity -->
+    <script>
+      // Smooth Scroll
+      function scrollToSection(id) {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+          // Close mobile menu if open
+          document.getElementById('mobile-menu').classList.add('hidden');
+        }
+      }
+
+      // Mobile Menu Toggle
+      function toggleMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        menu.classList.toggle('hidden');
+        if(menu.classList.contains('hidden')) {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        } else {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        }
+      }
+
+      // Tab Switching Logic
+      function switchTab(tabName) {
+        // Hide all contents
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(el => el.classList.add('hidden'));
+
+        // Show target content
+        document.getElementById('content-' + tabName).classList.remove('hidden');
+
+        // Reset button styles
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => {
+          btn.classList.remove('border-genesis-blue', 'text-genesis-blue');
+          btn.classList.add('border-transparent', 'text-slate-500');
+        });
+
+        // Set active button style
+        const activeBtn = document.getElementById('btn-' + tabName);
+        activeBtn.classList.remove('border-transparent', 'text-slate-500');
+        activeBtn.classList.add('border-genesis-blue', 'text-genesis-blue');
+      }
+    </script>
+  </body>
+</html>
